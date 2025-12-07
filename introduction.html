@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background-color: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Фон с анимацией смены изображений */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .background-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 2s ease-in-out;
+            animation: backgroundRotate 36s infinite;
+        }
+        
+        .background-slide:nth-child(1) {
+            background-image: url('hasselt_bg.png');
+            animation-delay: 0s;
+        }
+        
+        .background-slide:nth-child(2) {
+            background-image: url('hasselt_bg2.png');
+            animation-delay: 12s;
+        }
+        
+        .background-slide:nth-child(3) {
+            background-image: url('hasselt_bg3.png');
+            animation-delay: 24s;
+        }
+        
+        @keyframes backgroundRotate {
+            0% { opacity: 0; }
+            8% { opacity: 1; }
+            33% { opacity: 1; }
+            41% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        
+        /* Основной контент */
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+        
+        /* Текстовая секция */
+        .text-section {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .text-content {
+            font-size: 22px;
+            line-height: 1.7;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .text-highlight {
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Галерея изображений */
+        .gallery-section {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .image-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+        
+        .image-label {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Индикатор смены фона (минимальный) */
+        .bg-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 8px;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        
+        .bg-indicator:hover {
+            opacity: 1;
+        }
+        
+        .bg-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .bg-dot.active {
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1100px) {
+            .gallery-section {
+                gap: 40px;
+            }
+            
+            .text-content {
+                font-size: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 15px;
+                gap: 40px;
+            }
+            
+            .text-section {
+                padding: 30px 20px;
+            }
+            
+            .text-content {
+                font-size: 18px;
+                line-height: 1.6;
+            }
+            
+            .gallery-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .image-container {
+                max-width: 100%;
+            }
+            
+            .image-label {
+                font-size: 18px;
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-content {
+                font-size: 16px;
+            }
+            
+            .image-label {
+                font-size: 16px;
+            }
+            
+            .content {
+                padding: 20px 10px;
+                gap: 30px;
+            }
+        }
+        
+        /* Анимация появления */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фон с анимацией смены -->
+    <div class="background-container">
+        <div class="background-slide"></div>
+        <div class="background-slide"></div>
+        <div class="background-slide"></div>
+    </div>
+    
+    <!-- Оверлей -->
+    <div class="overlay"></div>
+    
+    <!-- Основной контент -->
+    <div class="content">
+        <!-- Текст -->
+        <div class="text-section fade-in">
+            <div class="text-content">
+                <span class="text-highlight">Max Verstappen</span>, born on <span class="text-highlight">September 30, 1997</span>, in <span class="text-highlight">Hasselt, Belgium</span>, is a Dutch Formula One racing driver. He is regarded as one of the most talented and exciting drivers of his generation, currently competing for <span class="text-highlight">Red Bull Racing</span>.
+            </div>
+        </div>
+        
+        <!-- Галерея изображений -->
+        <div class="gallery-section">
+            <div class="image-container fade-in" style="animation-delay: 0.2s">
+                <div class="image-wrapper">
+                    <img src="hasselt.png" alt="Hasselt - Birthplace of Max Verstappen">
+                </div>
+                <div class="image-label">Hasselt - Birthplace</div>
+            </div>
+            
+            <div class="image-container fade-in" style="animation-delay: 0.4s">
+                <div class="image-wrapper">
+                    <img src="logo.png" alt="Red Bull Racing Logo">
+                </div>
+                <div class="image-label">Red Bull Racing</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Минимальный индикатор фона -->
+    <div class="bg-indicator">
+        <div class="bg-dot active" id="indicator1"></div>
+        <div class="bg-dot" id="indicator2"></div>
+        <div class="bg-dot" id="indicator3"></div>
+    </div>
+    
+    <script>
+        // Управление индикатором фона
+        let currentBg = 0;
+        const indicators = document.querySelectorAll('.bg-dot');
+        
+        function updateBackgroundIndicator() {
+            indicators.forEach((indicator, index) => {
+                if (index === currentBg) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        function changeBackground() {
+            currentBg = (currentBg + 1) % 3;
+            updateBackgroundIndicator();
+        }
+        
+        // Запускаем смену фона каждые 12 секунд
+        setInterval(changeBackground, 12000);
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            updateBackgroundIndicator();
+            
+            // Прелоад изображений
+            const images = ['hasselt.png', 'logo.png', 'hasselt_bg.png', 'hasselt_bg2.png', 'hasselt_bg3.png'];
+            images.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+            
+            // Обработка ошибок загрузки изображений
+            document.querySelectorAll('img').forEach(img => {
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23111"/><text x="50%" y="50%" font-family="Arial" font-size="16" fill="white" text-anchor="middle" dy=".3em">Image: ' + this.alt + '</text></svg>';
+                };
+            });
+            
+            // Анимация появления
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((el, index) => {
+                el.style.animationDelay = (index * 0.2) + 's';
+            });
+        });
+    </script>
+</body>
+</html>

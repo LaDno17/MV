@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reasons for Admiration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Futura+PT:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background-color: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Фон */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('bolide3.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+        
+        /* Основной контент */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+        
+        /* Текстовая секция */
+        .text-section {
+            background: rgba(20, 20, 20, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .text-content {
+            font-size: 22px;
+            line-height: 1.7;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .text-highlight {
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Галерея изображений */
+        .gallery-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            margin-top: 20px;
+        }
+        
+        .image-container {
+            position: relative;
+        }
+        
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            height: 320px;
+        }
+        
+        .image-wrapper:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+        }
+        
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        /* Специальный стиль для третьего изображения (mm3.png) */
+        .image-wrapper.img-top img {
+            object-position: top center;
+        }
+        
+        .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .gallery-section {
+                gap: 30px;
+            }
+            
+            .image-wrapper {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .content {
+                padding: 40px 15px;
+                gap: 40px;
+            }
+            
+            .text-section {
+                padding: 30px 20px;
+            }
+            
+            .text-content {
+                font-size: 20px;
+                line-height: 1.6;
+            }
+            
+            .gallery-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+            
+            .image-wrapper {
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .content {
+                padding: 30px 10px;
+                gap: 30px;
+            }
+            
+            .text-content {
+                font-size: 18px;
+            }
+            
+            .gallery-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                max-width: 500px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .image-wrapper {
+                height: 300px;
+            }
+        }
+        
+        /* Анимация появления */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Фон -->
+    <div class="background-container">
+        <div class="background-image"></div>
+    </div>
+    
+    <!-- Оверлей -->
+    <div class="overlay"></div>
+    
+    <!-- Основной контент -->
+    <div class="content">
+        <!-- Текст -->
+        <div class="text-section fade-in">
+            <div class="text-content">
+                I admire <span class="text-highlight">Max Verstappen</span> for his <span class="text-highlight">sheer dedication</span>, exceptional <span class="text-highlight">racecraft</span>, and <span class="text-highlight">fearless attitude</span>. He demonstrates incredible <span class="text-highlight">mental resilience</span>, often performing under immense pressure. Furthermore, his journey showcases a <span class="text-highlight">relentless pursuit of perfection</span> from a very young age, proving that immense talent combined with hard work leads to greatness. He is a <span class="text-highlight">modern icon</span> who pushes the limits of his sport.
+            </div>
+        </div>
+        
+        <!-- Галерея изображений -->
+        <div class="gallery-section">
+            <!-- Фото 1 -->
+            <div class="image-container fade-in" style="animation-delay: 0.4s">
+                <div class="image-wrapper">
+                    <img src="mm.png" alt="Max Verstappen - Dedication and Skill">
+                </div>
+            </div>
+            
+            <!-- Фото 3 (с выравниванием по верху) -->
+            <div class="image-container fade-in" style="animation-delay: 0.6s">
+                <div class="image-wrapper img-top">
+                    <img src="mm3.png" alt="Max Verstappen - Racing Icon">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            // Прелоад изображений
+            const images = ['mm.png', 'mm3.png', 'bolide3.png'];
+            images.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+            
+            // Обработка ошибок загрузки изображений
+            document.querySelectorAll('img').forEach(img => {
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23111"/><text x="50%" y="50%" font-family="Arial" font-size="16" fill="white" text-anchor="middle" dy=".3em">Max Verstappen</text></svg>';
+                };
+            });
+            
+            // Анимация появления
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((el, index) => {
+                el.style.animationDelay = (index * 0.1) + 's';
+            });
+            
+            // Добавляем интерактивность для изображений
+            document.querySelectorAll('.image-wrapper').forEach((wrapper, index) => {
+                wrapper.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    const imgAlt = this.querySelector('img').alt;
+                    
+                    // Создаем модальное окно для увеличения изображения
+                    const modal = document.createElement('div');
+                    modal.style.cssText = `
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: rgba(0, 0, 0, 0.95);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        z-index: 1000;
+                        cursor: pointer;
+                    `;
+                    
+                    const modalImg = document.createElement('img');
+                    modalImg.src = imgSrc;
+                    modalImg.alt = imgAlt;
+                    modalImg.style.cssText = `
+                        max-width: 90%;
+                        max-height: 90%;
+                        object-fit: contain;
+                        border-radius: 10px;
+                        box-shadow: 0 0 50px rgba(255, 255, 255, 0.1);
+                    `;
+                    
+                    const closeText = document.createElement('div');
+                    closeText.textContent = 'Click to close';
+                    closeText.style.cssText = `
+                        position: absolute;
+                        bottom: 30px;
+                        color: white;
+                        font-size: 16px;
+                        opacity: 0.7;
+                    `;
+                    
+                    modal.appendChild(modalImg);
+                    modal.appendChild(closeText);
+                    document.body.appendChild(modal);
+                    
+                    // Закрытие модального окна
+                    modal.addEventListener('click', function() {
+                        document.body.removeChild(modal);
+                    });
+                });
+            });
+            
+            // Добавляем небольшую анимацию для текста
+            const textContent = document.querySelector('.text-content');
+            setTimeout(() => {
+                textContent.style.transition = 'all 0.5s ease';
+                textContent.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    textContent.style.transform = 'scale(1)';
+                }, 300);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
