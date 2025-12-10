@@ -98,6 +98,7 @@
             position: relative;
             overflow: hidden;
             box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            text-decoration: none;
         }
         
         .button:hover {
@@ -402,18 +403,18 @@
     
     <div class="buttons-container">
         <div class="button-row">
-            <div class="button button-1">
+            <a href="https://ladno17.github.io/MV/introduction" class="button button-1" target="_blank">
                 <div class="button-text">Introduction</div>
-            </div>
-            <div class="button button-2">
+            </a>
+            <a href="https://ladno17.github.io/MV/appearance" class="button button-2" target="_blank">
                 <div class="button-text">Appearance</div>
-            </div>
-            <div class="button button-3">
+            </a>
+            <a href="https://ladno17.github.io/MV/career" class="button button-3" target="_blank">
                 <div class="button-text">Career</div>
-            </div>
-            <div class="button button-4">
+            </a>
+            <a href="https://ladno17.github.io/MV/rfa" class="button button-4" target="_blank">
                 <div class="button-text">Reasons for Admiration</div>
-            </div>
+            </a>
         </div>
     </div>
     
@@ -516,20 +517,17 @@
             }
         });
         
-        // Обработчики для кнопок
+        // Обновленные обработчики для кнопок (теперь они ведут на внешние сайты)
         document.querySelectorAll('.button').forEach(button => {
-            button.addEventListener('click', function() {
-                const buttonText = this.querySelector('.button-text').textContent;
-                
-                // В реальном проекте здесь была бы навигация по страницам
-                // Для демонстрации просто показываем сообщение
-                alert(`Выбрана секция: ${buttonText}`);
-                
+            button.addEventListener('click', function(e) {
                 // Добавляем анимацию нажатия
                 this.style.transform = 'translateY(-4px) scale(0.98)';
                 setTimeout(() => {
                     this.style.transform = 'translateY(-8px)';
                 }, 150);
+                
+                // Ссылки уже работают через атрибут href
+                // Никаких дополнительных действий не требуется
             });
         });
         
